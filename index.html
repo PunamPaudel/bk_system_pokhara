@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ब्रह्माकुमारीज सदस्य विवरण प्रणाली</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><span data-i18n="appTitle">ब्रह्माकुमारीज सेवाकेन्द्र सदस्य विवरण प्रणाली</span></h1>
+        <p><span data-i18n="appSub">सदस्य दर्ता • खोज • सम्पादन • प्रिन्ट</span></p>
+      </div>
+      <div class="header-actions">
+        <button type="button" onclick="setLanguage('ne')" class="lang-btn">नेपाली</button>
+        <button type="button" onclick="setLanguage('en')" class="lang-btn">English</button>
+        <button onclick="window.print()" class="print-btn" data-i18n="print">प्रिन्ट</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2><span data-i18n="newForm">नयाँ सदस्य विवरण फार्म</span></h2>
+
+      <form id="memberForm">
+        <div class="top-grid">
+          <label><span data-i18n="center">सेवाकेन्द्र</span>
+            <input type="text" id="center" required>
+          </label>
+          <label><span data-i18n="certificate">सर्टिफिकेट नम्बर</span>
+            <input type="text" id="certificate">
+          </label>
+          <label><span data-i18n="zone">जोन</span>
+            <input type="text" id="zone">
+          </label>
+        </div>
+
+        <div class="photo-box">
+          <label><span data-i18n="photoUpload">फोटो अपलोड</span>
+            <input type="file" id="photo" accept="image/*">
+          </label>
+          <img id="photoPreview" alt="Photo Preview">
+        </div>
+
+        <h3><span data-i18n="personalInfo">१. व्यक्तिगत जानकारी</span></h3>
+        <div class="grid">
+          <label><span data-i18n="fullName">पूरा नाम</span> <input type="text" id="fullName" required></label>
+          <label><span data-i18n="dob">जन्म मिति</span> <input type="date" id="dob"></label>
+          <label><span data-i18n="gender">लिङ्ग</span>
+            <select id="gender">
+              <option value=""><span data-i18n="selectOption">छान्नुहोस्</span></option>
+              <option>महिला</option>
+              <option>पुरुष</option>
+              <option>अन्य</option>
+            </select>
+          </label>
+          <label><span data-i18n="mobile">मोबाइल नम्बर</span> <input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="९८XXXXXXXX" required></label>
+          <label><span data-i18n="email">इमेल</span> <input type="email" id="email"></label>
+          <label class="full"><span data-i18n="address">निवास ठेगाना</span> <textarea id="address"></textarea></label>
+        </div>
+
+        <h3><span data-i18n="educationOccupation">२. शिक्षा तथा व्यवसाय</span></h3>
+        <div class="grid">
+          <label><span data-i18n="education">शैक्षिक योग्यता</span> <input type="text" id="education"></label>
+          <label><span data-i18n="occupation">वर्तमान व्यवसाय</span> <input type="text" id="occupation"></label>
+          <label class="full"><span data-i18n="workplace">कार्यस्थल/कम्पनीको नाम र ठेगाना</span> <textarea id="workplace"></textarea></label>
+        </div>
+
+        <h3><span data-i18n="familyInfo">३. परिवार सम्बन्धी जानकारी</span></h3>
+        <div class="grid">
+          <label><span data-i18n="relativeName">सम्बन्धीको नाम</span> <input type="text" id="relativeName"></label>
+          <label>सम्बन्धीको <span data-i18n="mobile">मोबाइल नम्बर</span> <input type="tel" id="relativeMobile"></label>
+          <label class="full"><span data-i18n="relativeAddress">सम्बन्धीको ठेगाना</span> <textarea id="relativeAddress"></textarea></label>
+        </div>
+
+        <h3><span data-i18n="medicalInfo">४. चिकित्सा जानकारी</span></h3>
+        <div class="grid">
+          <label><span data-i18n="medicine">नियमित खाने औषधि</span> <input type="text" id="medicine"></label>
+          <label><span data-i18n="allergy">औषधिसँग एलर्जी</span> <input type="text" id="allergy"></label>
+          <label class="full"><span data-i18n="health">विशेष स्वास्थ्य अवस्था</span> <textarea id="health"></textarea></label>
+        </div>
+
+        <h3><span data-i18n="skillsTitle">५. विशेषता</span></h3>
+        <div class="grid">
+          <label class="full"><span data-i18n="skills">विशेष क्षमता/सीप</span> <textarea id="skills" placeholder="जस्तै: Driving, संगठन कौशल, कला, संगीत"></textarea></label>
+          <label class="full"><span data-i18n="service">कस्तो प्रकारको सेवा दिन चाहनुहुन्छ?</span> <textarea id="service"></textarea></label>
+          <label><span data-i18n="availableTime">सेवा दिन सक्ने समय</span> <input type="text" id="availableTime" placeholder="दिन/समय"></label>
+        </div>
+
+        <h3><span data-i18n="participation">६. सहभागिताको प्रकार</span></h3>
+        <div class="radio-row">
+          <span><span data-i18n="regularClass">नियमित मेडिटेशन क्लासमा आउनुहुन्छ?</span></span>
+          <label><input type="radio" name="regularClass" value="हो"> हो</label>
+          <label><input type="radio" name="regularClass" value="होइन"> होइन</label>
+        </div>
+        <div class="radio-row">
+          <span><span data-i18n="sometimesClass">कहिलेकाहीँ मेडिटेशन क्लासमा आउनुहुन्छ?</span></span>
+          <label><input type="radio" name="sometimesClass" value="हो"> हो</label>
+          <label><input type="radio" name="sometimesClass" value="होइन"> होइन</label>
+        </div>
+
+        <h3><span data-i18n="declarationTitle">७. उत्तरदायित्व सम्बन्धी घोषणा</span></h3>
+
+        <div class="declaration-text">
+          <p data-i18n="declarationPara1">
+            म हस्ताक्षरकर्ता, यसद्वारा घोषणा गर्दछु कि ब्रह्माकुमारीज सेवाकेन्द्रद्वारा प्रदान गरिने सबै सेवा
+            पूर्ण रूपमा निःशुल्क रहेको कुरा मैले बुझेको छु। मेरो सहभागिता पूर्ण रूपमा मेरो आफ्नै इच्छा र
+            जिम्मेवारीमा रहेको छ, र यस अवधिमा हुने कुनै पनि व्यवहारिक, मानसिक वा शारीरिक अवस्थाका लागि
+            ब्रह्माकुमारीज सेवाकेन्द्र जिम्मेवार हुने छैन।
+          </p>
+
+          <p data-i18n="declarationPara2">
+            मैले यस फाराममा उल्लेख गरेको सम्पूर्ण जानकारी सत्य, सही र मेरो जानकारी अनुसार पूर्ण रहेको घोषणा गर्दछु।
+            साथै, यो जानकारी मेरो शारीरिक तथा मानसिक स्वास्थ्य सुधार, व्यक्तिगत कल्याण तथा पारिवारिक सम्बन्ध
+            सुदृढीकरणका उद्देश्यले स्वेच्छाले उपलब्ध गराएको हुँ।
+          </p>
+        </div>
+
+        <label class="declaration">
+          <input type="checkbox" id="declaration" required>
+          <span data-i18n="acceptDeclaration">मैले माथिको घोषणा पढेको, बुझेको तथा स्वीकार गरेको छु।</span>
+        </label>
+
+        <h3><span data-i18n="signatureTitle">८. हस्ताक्षर</span></h3>
+        <div class="grid">
+          <label><span data-i18n="selfSign">स्वयंको हस्ताक्षर/नाम</span> <input type="text" id="selfSign"></label>
+          <label><span data-i18n="relativeSign">सम्बन्धीको हस्ताक्षर/नाम</span> <input type="text" id="relativeSign"></label>
+          <label><span data-i18n="date">मिति</span> <input type="date" id="formDate"></label>
+        </div>
+
+        <div class="signature-upload">
+          <div>
+            <label><span data-i18n="selfSignPhoto">स्वयंको हस्ताक्षर फोटो अपलोड</span>
+              <input type="file" id="selfSignaturePhoto" accept="image/*">
+            </label>
+            <img id="selfSignaturePreview" alt="Self Signature Preview">
+          </div>
+
+          <div>
+            <label><span data-i18n="relativeSignPhoto">सम्बन्धीको हस्ताक्षर फोटो अपलोड</span>
+              <input type="file" id="relativeSignaturePhoto" accept="image/*">
+            </label>
+            <img id="relativeSignaturePreview" alt="Relative Signature Preview">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn"><span data-i18n="save">सेभ गर्नुहोस्</span></button>
+          <button type="button" onclick="resetForm()"><span data-i18n="newBtn">नयाँ फार्म</span></button>
+          <button type="button" onclick="exportCSV()"><span data-i18n="export">Excel/CSV Export</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card no-print">
+      <h2><span data-i18n="memberList">सदस्य सूची</span></h2>
+      <input type="search" id="searchInput" placeholder="नाम, मोबाइल, सेवाकेन्द्रबाट खोज्नुहोस्..." data-placeholder-ne="नाम, मोबाइल, सेवाकेन्द्रबाट खोज्नुहोस्..." data-placeholder-en="Search by name, mobile, center..." oninput="renderMembers()">
+      <p class="mobile-hint" data-i18n="mobileHint">मोबाइलमा तालिका हेर्न दायाँ-बायाँ सार्नुहोस्।</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-i18n="nameCol">नाम</span></th>
+              <th><span data-i18n="mobileCol">मोबाइल</span></th>
+              <th><span data-i18n="centerCol">सेवाकेन्द्र</span></th>
+              <th><span data-i18n="zoneCol">जोन</span></th>
+              <th><span data-i18n="actionCol">कार्य</span></th>
+            </tr>
+          </thead>
+          <tbody id="memberTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
